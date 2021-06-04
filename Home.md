@@ -7,7 +7,7 @@ Due to the nature of the Wayland compositor, there is not yet any universal way 
 # How does this script work?:
 This script requests that the user disables their iGPU graphics and audio devices at boot. This leaves the compositor no other choice except to use the eGPU when booting. This may seem like an extreme solution and it is in some ways, however, as this script was designed for portability across desktops and distros, this solution makes for the most universal solution. Note that there is also an option to re-enable the iGPU device after login or if no other GPU is found (if the eGPU is not plugged in or not working). Also note that the internal, iGPU connected display can still be used with software rendering even if the iGPU is disabled.
 
-In order to disable the iGPU graphics and audio devices at boot, their device IDs (as stored in /usr/share/all-ways-egpu/user-dev-ids) are written to configuration files, which are then used by an initramfs creation tool to create a boot environment that binds these devices to the pci-stub driver early in the boot process. Supported tools are currently initramfs-tools, mkinitcpio or dracut.
+In order to disable the iGPU graphics and audio devices at boot, their device IDs (as stored in /usr/share/all-ways-egpu/user-dev-ids) are written to configuration files, which are then used by an initramfs creation tool to create a boot environment that binds these devices to the vfio-pci driver early in the boot process. Supported tools are currently initramfs-tools, mkinitcpio or dracut.
 
 # Dependencies:
 ## Requirements
