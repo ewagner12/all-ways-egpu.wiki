@@ -5,16 +5,15 @@ For Linux-based systems, Wayland has become more and more popular as a replaceme
 Due to the nature of the Wayland compositor, there is not yet any universal way (as least as far as I know) to specify the primary GPU renderer for the compositor. This seems to be left to the specific way the compositor is implemented. Thus, GNOME's mutter may have a different process compared to Sway's wl-roots or KDE's KWin, etc. Up until this point, this left 1 of 2 options. Either the compositor could implement a specific way to control the primary renderer, or the user could use DRI_PRIME to offload rendering to a secondary GPU. Neither of these are optimal. The first requires specific work from the project developing the compositor and their specific method of control may not be the same as for other compositors. The second method of using DRI_PRIME (or similar offloading techniques) results in significantly reduced performance for eGPUs due to unnecessary transfer of display data across the eGPU's bandwidth-limited connection. The purpose of this script is to use a universal system that works across all compositors and also enables maximum possible eGPU performance. Note that this script is not designed to replace existing solutions such as [gswitch](https://github.com/karli-sjoberg/gswitch) or [egpu-switcher](https://github.com/hertg/egpu-switcher). If you have an Xorg based desktop, these solutions are still the best option and should be preferred over this script.
 
 # How does this script work?:
-This script requests that the user disables their iGPU graphics and audio devices at boot. This leaves the compositor no other choice except to use the eGPU when booting. This may seem like an extreme solution and it is in some ways, however, as this script was designed for portability across desktops and distros, this solution makes for the most universal solution. Note that there is also an option to re-enable the iGPU device after login or if no other GPU is found (if the eGPU is not plugged in or not working). Also note that the internal, iGPU connected display can still be used with software rendering even if the iGPU is disabled.
+This script requests that the user disables their iGPU graphics and audio devices at boot. This leaves the compositor no other choice except to use the eGPU when booting. This may seem like an extreme solution and it is in some ways, however, as this script was designed for portability across desktops and distros, this solution makes for the most universal solution. Note that there is also an option to re-enable the iGPU device after login or if no other GPU is found (if the eGPU is not plugged in or not working).
 
-In order to disable the iGPU graphics and audio devices at boot, their device IDs (as stored in /usr/share/all-ways-egpu/user-dev-ids) are written to configuration files, which are then used by an initramfs creation tool to create a boot environment that binds these devices to the vfio-pci driver early in the boot process. Supported tools are currently initramfs-tools, mkinitcpio or dracut.
+In order to disable the iGPU graphics and audio devices, their PCI Bus IDs and drivers are stored in /usr/share/all-ways-egpu/user-bus-ids, which is then used by the script to unbind the virtual terminals, drivers and finally PCIe device addresses.
 
 # Dependencies:
 ## Requirements
 1. Linux-based OS with graphical, Wayland-based desktop.
 2. You have **already authorized your EGPU** (if necessary) and are able to connect to it.
-3. One of **initramfs-tools, mkinitcpio or dracut** installed for updating initramfs.
-4. You have at least **pciutils 3.3.x or higher** installed (check with `lspci --version`).
+3. You have at least **pciutils 3.3.x or higher** installed (check with `lspci --version`).
 
 ## Recommended (but not necessarily required)
 1. You have already **installed the latest drivers for your GPUs**.
