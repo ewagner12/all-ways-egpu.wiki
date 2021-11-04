@@ -17,8 +17,8 @@ In order to disable the iGPU graphics, their PCI Bus IDs and drivers are stored 
 
 ## Recommended (but not necessarily required)
 1. You have already **installed the latest drivers for your GPUs**.
-2. You have at least **Bash 4.x or higher** installed. (I have tried to keep the script POSIX compatible, but bash is recommended.)
-3. **Systemd** is used for triggering the script at certain times on boot and login. If you do not have systemd for whatever reason, manually adding the appropriate script calls in init could be possible.
+2. You have at least **Bash 4.x or higher** installed. (I have tried to keep the script POSIX compatible, but bash is recommended as this is what I have tested with.)
+3. **Systemd** or **OpenRC** (as of version 0.30) are used for triggering the script at certain times on boot and login. If you do not have systemd for whatever reason, OpenRC style calls and init scripts are used. Other init systems are not supported at this time.
 
 # Support and Thanks:
 Thanks to both the eGPU and VFIO communities for being so welcoming and helpful. Countless hours were spent consulting others in those communities more experienced than myself in order to put together this script.
