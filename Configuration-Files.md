@@ -9,9 +9,9 @@ The file: `user-bus-ids` contains PCIe Bus IDs of iGPU to be disabled when using
 
 Each line in the file corresponds to a single PCIe device and has the following layout:
 
-`xx:xx.x driver`
+`dddd:bb:ee.f driver`
 
-Where “xx:xx.x” is the PCIe Bus ID in hex and “driver” is the driver used by the device.
+Where “dddd:bb:ee.f” is the PCIe Bus ID in hex and “driver” is the driver used by the device. The domain ("dddd") is typically 0000 on most systems.
 
 ## Configuration File Locations:
 
