@@ -15,4 +15,4 @@ Adding enviroment variables (can be added to `/etc/environment`)
 
 * Add `RADV_PERFTEST=nosam` as an environment variable to disable SAM in the RADV driver
 
-* Add `RADV_PERFTEST=dmashaders` to allow upload shaders to invisible VRAM for non-resizable BAR systems (available on Mesa >= 23.1
+* Add `RADV_PERFTEST=dmashaders` to allow upload shaders to invisible VRAM for non-resizable BAR systems (available on Mesa >= 23.1)
