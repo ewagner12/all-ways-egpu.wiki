@@ -16,3 +16,5 @@ Adding enviroment variables (can be added to `/etc/environment`)
 * Add `RADV_PERFTEST=nosam` as an environment variable to disable SAM in the RADV driver
 
 * Add `RADV_PERFTEST=dmashaders` to allow upload shaders to invisible VRAM for non-resizable BAR systems (available on Mesa >= 23.1)
+
+* Add `MESA_VK_DEVICE_SELECT=vid:did` where "vid:did" is the vendor and device ids of the GPU (ex. 1002:67DF for an RX 480) to force Vulkan to select that card.
