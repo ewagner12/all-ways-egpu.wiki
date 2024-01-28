@@ -9,12 +9,20 @@ Forcibly tell the amdgpu driver that it should be running at PCIe 3.0 speeds (8 
  with the following content:
  `options amdgpu pcie_gen_cap=0x40000`
 
+Note: This PCIe speed issue should be fixed in Linux kernel 6.8+
 ***
 
 Adding enviroment variables (can be added to `/etc/environment`)
 
-* Add `RADV_PERFTEST=nosam` as an environment variable to disable SAM in the RADV driver
+* Add `RADV_PERFTEST=nosam` as an environment variable to disable SAM in the RADV driver. (Should be default in Mesa 23.1+ at PCIe 3.0x4 or less bandwidth)
 
 * Add `RADV_PERFTEST=dmashaders` to allow upload shaders to invisible VRAM for non-resizable BAR systems (available on Mesa >= 23.1)
 
 * Add `MESA_VK_DEVICE_SELECT=vid:did` where "vid:did" is the vendor and device ids of the GPU (ex. 1002:67DF for an RX 480) to force Vulkan to select that card.
+
+***
+General Performance Recommendations (for all GPUs):
+
+Ensure applications like games are running in fullscreen mode and not windowed for best performance.
+
+If seeing very low (single digit) framerates, check VRAM utilization. Performance may begin to reduce at anywhere above 75% VRAM usage depending on the game. If VRAM allocation is close to the maximum, turn down texture settings or resolution to reduce VRAM usage.
