@@ -28,14 +28,14 @@ Adding environment variables: (can be added to `/etc/environment`)
 * Add `MESA_VK_DEVICE_SELECT=vid:did` where "vid:did" is the vendor and device ids of the GPU (ex. 1002:67DF for an RX 480) to force Vulkan to select that card.
 
 ***
-General Performance Recommendations (for all GPUs):
+### General Performance Recommendations (for all GPUs):
 
 Ensure applications like games are running in fullscreen mode and not windowed for best performance.
 
 If seeing very low (single digit) framerates, check VRAM utilization. Performance may begin to reduce at anywhere above 75% VRAM usage depending on the game. If VRAM allocation is close to the maximum, turn down texture settings or resolution to reduce VRAM usage.
 
 ***
-DXVK Specific Issues:
+### DXVK Specific Issues:
 
 In some certain DX11 games running through DXVK on Linux can cause low performance compared to Windows especially on eGPUs. If seeing low performance in a DX11 game, try adding the following environment variable:
 
