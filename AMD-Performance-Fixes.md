@@ -35,7 +35,7 @@ Ensure applications like games are running in fullscreen mode and not windowed f
 If seeing very low (single digit) framerates, check VRAM utilization. Performance may begin to reduce at anywhere above 75% VRAM usage depending on the game. If VRAM allocation is close to the maximum, turn down texture settings or resolution to reduce VRAM usage.
 
 ***
-### DXVK Specific Issues:
+### DXVK (DX11) Specific Issues:
 
 In some certain DX11 games running through DXVK on Linux can cause low performance compared to Windows especially on eGPUs. If seeing low performance in a DX11 game, try adding the following environment variable:
 
@@ -44,3 +44,12 @@ In some certain DX11 games running through DXVK on Linux can cause low performan
 See the dxvk.conf for more information (https://github.com/doitsujin/dxvk/blob/master/dxvk.conf#L296).
 
 This should be only applied where it helps performance and may not improve all games. As an example, Shadow of the Tomb Raider (DX11) is one such game where this variable improves performance on an RX 6600 over Thunderbolt 3 at 1080p High from 41 FPS to 61 FPS with a similar +50% improvement in minimum frame rates.
+
+***
+### VKD3D (DX12) Specific Issues:
+
+Similarly in some DX12 games running through VKD3D on Linux can cause lower performance on eGPUs. If seeing lower than expected performance in a DX12 game, try adding the following environment variable:
+
+`VKD3D_CONFIG=force_host_cached`
+
+As an example this increases performance in Control (DX12) from ~45 FPS to ~70 FPS at 1080p Medium on an RX 6600 over Thunderbolt 3.
