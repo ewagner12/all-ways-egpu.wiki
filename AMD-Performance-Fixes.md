@@ -17,6 +17,8 @@ Force the amdgpu driver to see a small BAR instead of a large BAR/reBAR:
  `/etc/modprobe.d/amd-bar-fix.conf`
  with the following content:
  `options amdgpu vis_vramlimit=256`
+ * Or alternatively on linux 6.16+:
+ `options amdgpu rebar=0`
 ***
 
 Adding environment variables: (can be added to `/etc/environment`)
