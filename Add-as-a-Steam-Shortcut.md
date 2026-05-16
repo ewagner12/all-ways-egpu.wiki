@@ -11,5 +11,7 @@ The script is intended to be a set and forget solution that shouldn't need to be
 4. Change the Launch Options to: LD_PRELOAD="" %command% -e "all-ways-egpu"
 
 The final shortcut looks like this:
-<img width="1920" height="1080" alt="All-Ways-eGPU Steam" src="https://github.com/user-attachments/assets/ec7b33d5-785d-49d7-a017-85380145ba55"/>
+
+![All-Ways-eGPU Steam](https://github.com/user-attachments/assets/ec7b33d5-785d-49d7-a017-85380145ba55)
+
 You should now be able to use this shortcut to launch the script from Steam Game Mode
